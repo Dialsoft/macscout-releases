@@ -2,6 +2,12 @@
 
 Every version of MAC Scout and what changed. Download the latest: [MacScout.exe](https://github.com/Dialsoft/macscout-releases/raw/main/MacScout.exe)
 
+## 1.9.3
+
+- Much faster ARP scans. Instead of asking each address for its MAC one at a time (and waiting 1-3 seconds on every empty address), MAC Scout now wakes the whole range at once with a quick sweep - a tiny UDP packet and a ping to every address - and reads the MAC addresses straight from Windows' own ARP table. Devices that ignore pings are found too, because every device answers ARP. A typical /24 store network now takes about 2 seconds instead of a minute or more; a second sweep round catches devices that were asleep.
+- **New Preferences tab "ARP speed":** Quick (the new default), Quick then check every other address one by one (devices appear at once, as thorough as before), or Classic (the old way). You can also set the number of sweep rounds, how long each ping waits and how many addresses are pinged at once. Changes apply to the next scan.
+- Entries Windows has marked stale are not trusted, so a device switched off a while ago doesn't show up as present.
+
 ## 1.9.2
 
 - Import comments now shows the date of the comment file. If there are several copies of mac_comments.txt on the PC (old versions, backups), they are all listed newest first, each with the date it was last changed, how many comments it holds and its folder, so you can pick the right one. The start-up offer says how many copies were found and uses the newest.

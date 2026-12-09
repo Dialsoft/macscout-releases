@@ -6,7 +6,7 @@ By Dialsoft LLC ([dialsoft.com](https://dialsoft.com)), for IT technicians.
 
 ## Download
 
-Version 1.9.2 · released November 20, 2026 · keeps itself up to date
+Version 1.9.2 · released December 9, 2026 · keeps itself up to date
 
 | | Download | What it is |
 |---|---|---|
@@ -18,8 +18,8 @@ Version 1.9.2 · released November 20, 2026 · keeps itself up to date
 Both versions are the same program and share their settings (`%APPDATA%\MacScout`), so you can switch between them.
 
 SHA-256 fingerprints (check with `Get-FileHash <file>` in PowerShell):
-- MacScout.exe: `AC06228A310176340E43432DD6AD0B19F875185E5B001B79B6A7F5D719F35AB5`
-- MacScout-Setup.exe: `825F98914D6DCEF54DDE697E5F590544AC9FD533D6AD52B2D61916EDCA8B0F26`
+- MacScout.exe: `E6398F0DE616F23AD7BB9186C51987C8459C15370AF331CBE257772E3954114F`
+- MacScout-Setup.exe: `D4A7CB8C0A4B8FEF2E069D2199495E79E52AB41E81D245F08179BA1824CB097A`
 
 ## System requirements
 
@@ -33,9 +33,11 @@ SHA-256 fingerprints (check with `Get-FileHash <file>` in PowerShell):
 2. **Scan.** Choose the addresses to scan (your own network is a good start) and press **Scan**. Every device appears with its IP, MAC address, manufacturer and type. A guided tour shows you around on the first start.
 3. **It stays current.** MAC Scout checks this page a few seconds after it starts and every 6 hours. It downloads new versions in the background, checks their SHA-256 fingerprint, and installs them when you close it. You can switch this off in Preferences > Updates.
 
-## What's new in 1.9.2
+## What's new in 1.9.3
 
-- Import comments now shows the date of the comment file. If there are several copies of mac_comments.txt on the PC (old versions, backups), they are all listed newest first, each with the date it was last changed, how many comments it holds and its folder, so you can pick the right one. The start-up offer says how many copies were found and uses the newest.
+- Much faster ARP scans. Instead of asking each address for its MAC one at a time (and waiting 1-3 seconds on every empty address), MAC Scout now wakes the whole range at once with a quick sweep - a tiny UDP packet and a ping to every address - and reads the MAC addresses straight from Windows' own ARP table. Devices that ignore pings are found too, because every device answers ARP. A typical /24 store network now takes about 2 seconds instead of a minute or more; a second sweep round catches devices that were asleep.
+- **New Preferences tab "ARP speed":** Quick (the new default), Quick then check every other address one by one (devices appear at once, as thorough as before), or Classic (the old way). You can also set the number of sweep rounds, how long each ping waits and how many addresses are pinged at once. Changes apply to the next scan.
+- Entries Windows has marked stale are not trusted, so a device switched off a while ago doesn't show up as present.
 
 [All release notes](RELEASE_NOTES.md)
 
