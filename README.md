@@ -6,7 +6,7 @@ By Dialsoft LLC ([dialsoft.com](https://dialsoft.com)), for IT technicians.
 
 ## Download
 
-Version 1.9.2 · released December 9, 2026 · keeps itself up to date
+Version 1.9.3 · released December 9, 2026 · keeps itself up to date
 
 | | Download | What it is |
 |---|---|---|
@@ -18,8 +18,8 @@ Version 1.9.2 · released December 9, 2026 · keeps itself up to date
 Both versions are the same program and share their settings (`%APPDATA%\MacScout`), so you can switch between them.
 
 SHA-256 fingerprints (check with `Get-FileHash <file>` in PowerShell):
-- MacScout.exe: `E6398F0DE616F23AD7BB9186C51987C8459C15370AF331CBE257772E3954114F`
-- MacScout-Setup.exe: `D4A7CB8C0A4B8FEF2E069D2199495E79E52AB41E81D245F08179BA1824CB097A`
+- MacScout.exe: `B68E7781995BBFFFA6DC4CF0BC7FA7F588766C7AF89E6924424984BC685012EF`
+- MacScout-Setup.exe: `5D6161AFAE7766CDEDB4F29CB384E88CBBCF26A5F7250E2438ED7F33ADED4955`
 
 ## System requirements
 
